@@ -1,24 +1,30 @@
-@echo off
-chcp 65001 > nul
-title بناء تطبيق مختبر الاسرة (.EXE)
-echo ===================================================
-echo   استوديو HTML إلى EXE - جاري تجهيز التطبيق...
-echo ===================================================
-echo.
-where node >nul 2>nul
-if %errorlevel% neq 0 (
-    echo [خطأ] لم يتم العثور على Node.js! يرجى تثبيته من nodejs.org
-    pause
-    exit /b
-)
-echo [1/2] جاري تثبيت الاعتماديات...
-call npm install
-echo.
-echo [2/2] جاري تجميع وبناء ملف الـ EXE...
-call npm run build
-echo.
-echo ===================================================
-echo   تم البناء بنجاح! تجد ملف الـ EXE داخل مجلد dist
-echo ===================================================
-explorer dist
-pause
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build EXE
+        run: npm run build
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alosra-Lab-Windows-EXE
+          path: dist/*.exe
