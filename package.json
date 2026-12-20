@@ -1,5 +1,5 @@
 {
-  "name": "مختبر-الاسرة",
+  "name": "family-lab",
   "productName": "مختبر الاسرة",
   "version": "1.0.0",
   "description": "مختبر الاسرة - Built with HTML to EXE Studio",
@@ -10,7 +10,7 @@
     "build": "electron-builder --win"
   },
   "build": {
-    "appId": "com.smartstudio.مختبر-الاسرة",
+    "appId": "com.smartstudio.familylab",
     "productName": "مختبر الاسرة",
     "win": {
       "target": [
